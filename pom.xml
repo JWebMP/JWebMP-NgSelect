@@ -1,60 +1,68 @@
-<project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://maven.apache.org/POM/4.0.0"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
-    <modelVersion>4.0.0</modelVersion>
+<project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://maven.apache.org/POM/4.1.0"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.1.0 http://maven.apache.org/xsd/maven-4.1.0.xsd">
+    <modelVersion>4.1.0</modelVersion>
 
     <parent>
         <groupId>com.jwebmp</groupId>
-        <artifactId>jwebmp-builder</artifactId>
-        <version>2.0.0-SNAPSHOT</version>
-        <relativePath>../../../../</relativePath>
+        <artifactId>parent</artifactId>
+        <version>2.0.3-SNAPSHOT</version>
     </parent>
 
-    <groupId>com.jwebmp.plugins.angular</groupId>
-
-    <artifactId>ngselect</artifactId>
+    <groupId>com.jwebmp.plugins</groupId>
+    <artifactId>ng-select</artifactId>
+    <version>2.0.3-SNAPSHOT</version>
     <packaging>jar</packaging>
 
-    <name>Ng Select</name>
-    <description>The JWebMP Implementation for Ng Select</description>
-    <url>https://github.com/GedMarc/JWebMP-ComponentTemplate</url>
+    <name>JWebMP Ng Select</name>
+    <description>Generates Angular ng-select (@ng-select/ng-select 24, standalone NgSelectComponent) templates, imports and bindings from typed JWebMP components.</description>
+    <url>https://github.com/JWebMP/JWebMP-NgSelect</url>
 
     <issueManagement>
         <system>Github</system>
-        <url>https://github.com/GedMarc/JWebMP-ComponentTemplate/issues</url>
+        <url>https://github.com/JWebMP/JWebMP-NgSelect/issues</url>
     </issueManagement>
-  <dependencies>
-  
-        <dependency>
-            <groupId>com.jwebmp.core</groupId>
-            <artifactId>jwebmp-core</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>com.jwebmp.plugins.angular</groupId>
-            <artifactId>angularts</artifactId>
-        </dependency>
-    </dependencies>
-    <scm>
-        <url>https://github.com/GedMarc?tab=repositories</url>
-    </scm>
-
-    <ciManagement>
-        <system>TeamCity</system>
-        <url>http://jwebmp.com/teamcity</url>
-    </ciManagement>
 
     <properties>
         <ignore.moditect>true</ignore.moditect>
-        <flatten.pom>false</flatten.pom>
+        <project.scm.nameUrl>/JWebMP/JWebMP-NgSelect</project.scm.nameUrl>
     </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.jwebmp</groupId>
+            <artifactId>jwebmp-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.jwebmp.plugins</groupId>
+            <artifactId>typescript-client</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.jwebmp.plugins</groupId>
+            <artifactId>angular</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.jwebmp.core</groupId>
+            <artifactId>testlib</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
 
     <dependencyManagement>
         <dependencies>
             <dependency>
-                <groupId>com.guicedee</groupId>
+                <groupId>guiced.net</groupId>
                 <artifactId>standalone-bom</artifactId>
                 <type>pom</type>
                 <scope>import</scope>
-                <version>${guicedee.version}</version>
+                <version>${guiced.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>guiced.net</groupId>
+                <artifactId>fasterxml-bom</artifactId>
+                <type>pom</type>
+                <scope>import</scope>
+                <version>${guiced.version}</version>
             </dependency>
 
             <dependency>
@@ -62,21 +70,33 @@
                 <artifactId>jwebmp-bom</artifactId>
                 <type>pom</type>
                 <scope>import</scope>
-                <version>${guicedee.version}</version>
+                <version>${jwebmp.version}</version>
             </dependency>
-
         </dependencies>
     </dependencyManagement>
 
     <build>
-
-
         <plugins>
             <plugin>
-                <groupId>org.codehaus.mojo</groupId>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <configuration>
+                    <failIfNoTests>true</failIfNoTests>
+                    <testFailureIgnore>false</testFailureIgnore>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>guiced.net.maven</groupId>
                 <artifactId>flatten-maven-plugin</artifactId>
+            </plugin>
+            <plugin>
+                <groupId>com.coderplus.maven.plugins</groupId>
+                <artifactId>copy-rename-maven-plugin</artifactId>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-javadoc-plugin</artifactId>
             </plugin>
         </plugins>
     </build>
-
 </project>
