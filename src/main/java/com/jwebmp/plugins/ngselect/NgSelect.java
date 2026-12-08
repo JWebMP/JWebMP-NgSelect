@@ -26,7 +26,8 @@ import java.util.stream.Collectors;
 @NgImportModule("NgSelectComponent")
 @NgImportReference(value = "FormsModule", reference = "@angular/forms")
 @NgImportModule("FormsModule")
-public class NgSelect extends DivSimple<NgSelect> implements INgComponent<NgSelect> {
+@SuppressWarnings("unchecked")
+public class NgSelect<J extends NgSelect<J>> extends DivSimple<J> implements INgComponent<J> {
 
     private String addTagText;
     private String appearance;
@@ -83,9 +84,9 @@ public class NgSelect extends DivSimple<NgSelect> implements INgComponent<NgSele
      * @return this select
      * @throws IllegalArgumentException if the expression is blank
      */
-    public NgSelect bind(String variableName) {
+    public J bind(String variableName) {
         this.model = requireText(variableName, "model binding");
-        return this;
+        return (J) this;
     }
 
     public String getModel() {
@@ -256,7 +257,7 @@ public class NgSelect extends DivSimple<NgSelect> implements INgComponent<NgSele
      * @param values the option labels, or null to leave the items unset
      * @return this select
      */
-    public NgSelect setStaticItems(Collection<String> values) {
+    public J setStaticItems(Collection<String> values) {
         if (values == null) {
             this.items = null;
         } else {
@@ -264,7 +265,7 @@ public class NgSelect extends DivSimple<NgSelect> implements INgComponent<NgSele
                     .map(v -> "'" + Objects.requireNonNull(v, "item").replace("\\", "\\\\").replace("'", "\\'") + "'")
                     .collect(Collectors.joining(", ", "[", "]"));
         }
-        return this;
+        return (J) this;
     }
 
     /**
@@ -274,9 +275,9 @@ public class NgSelect extends DivSimple<NgSelect> implements INgComponent<NgSele
      * @return this select
      * @throws IllegalArgumentException if the expression is blank
      */
-    public NgSelect setItems(String items) {
+    public J setItems(String items) {
         this.items = optionalText(items, "items expression");
-        return this;
+        return (J) this;
     }
 
     public String getItems() {
@@ -287,9 +288,9 @@ public class NgSelect extends DivSimple<NgSelect> implements INgComponent<NgSele
         return open;
     }
 
-    public NgSelect setOpen(Boolean open) {
+    public J setOpen(Boolean open) {
         this.open = open;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -299,9 +300,9 @@ public class NgSelect extends DivSimple<NgSelect> implements INgComponent<NgSele
      * @param disabled the disabled state, or null to leave it unset
      * @return this select
      */
-    public NgSelect setDisabled(Boolean disabled) {
+    public J setDisabled(Boolean disabled) {
         this.disabled = disabled;
-        return this;
+        return (J) this;
     }
 
     public Boolean getDisabled() {
@@ -312,9 +313,9 @@ public class NgSelect extends DivSimple<NgSelect> implements INgComponent<NgSele
         return dropDownPosition;
     }
 
-    public NgSelect setDropDownPosition(NgSelectDropDownPosition dropDownPosition) {
+    public J setDropDownPosition(NgSelectDropDownPosition dropDownPosition) {
         this.dropDownPosition = dropDownPosition;
-        return this;
+        return (J) this;
     }
 
 
@@ -322,341 +323,341 @@ public class NgSelect extends DivSimple<NgSelect> implements INgComponent<NgSele
         return addTagText;
     }
 
-    public NgSelect setAddTagText(String addTagText) {
+    public J setAddTagText(String addTagText) {
         this.addTagText = addTagText;
-        return this;
+        return (J) this;
     }
 
     public String getAppearance() {
         return appearance;
     }
 
-    public NgSelect setAppearance(String appearance) {
+    public J setAppearance(String appearance) {
         this.appearance = appearance;
-        return this;
+        return (J) this;
     }
 
     public String getAppendTo() {
         return appendTo;
     }
 
-    public NgSelect setAppendTo(String appendTo) {
+    public J setAppendTo(String appendTo) {
         this.appendTo = appendTo;
-        return this;
+        return (J) this;
     }
 
     public String getBindValue() {
         return bindValue;
     }
 
-    public NgSelect setBindValue(String bindValue) {
+    public J setBindValue(String bindValue) {
         this.bindValue = optionalText(bindValue, "bindValue");
-        return this;
+        return (J) this;
     }
 
     public String getBindLabel() {
         return bindLabel;
     }
 
-    public NgSelect setBindLabel(String bindLabel) {
+    public J setBindLabel(String bindLabel) {
         this.bindLabel = optionalText(bindLabel, "bindLabel");
-        return this;
+        return (J) this;
     }
 
     public Boolean getCloseOnSelect() {
         return closeOnSelect;
     }
 
-    public NgSelect setCloseOnSelect(Boolean closeOnSelect) {
+    public J setCloseOnSelect(Boolean closeOnSelect) {
         this.closeOnSelect = closeOnSelect;
-        return this;
+        return (J) this;
     }
 
     public String getClearAllText() {
         return clearAllText;
     }
 
-    public NgSelect setClearAllText(String clearAllText) {
+    public J setClearAllText(String clearAllText) {
         this.clearAllText = clearAllText;
-        return this;
+        return (J) this;
     }
 
     public Boolean getClearable() {
         return clearable;
     }
 
-    public NgSelect setClearable(Boolean clearable) {
+    public J setClearable(Boolean clearable) {
         this.clearable = clearable;
-        return this;
+        return (J) this;
     }
 
     public Boolean getClearOnBackspace() {
         return clearOnBackspace;
     }
 
-    public NgSelect setClearOnBackspace(Boolean clearOnBackspace) {
+    public J setClearOnBackspace(Boolean clearOnBackspace) {
         this.clearOnBackspace = clearOnBackspace;
-        return this;
+        return (J) this;
     }
 
     public Boolean getClearKeepsDisabledOptions() {
         return clearKeepsDisabledOptions;
     }
 
-    public NgSelect setClearKeepsDisabledOptions(Boolean clearKeepsDisabledOptions) {
+    public J setClearKeepsDisabledOptions(Boolean clearKeepsDisabledOptions) {
         this.clearKeepsDisabledOptions = clearKeepsDisabledOptions;
-        return this;
+        return (J) this;
     }
 
     public Boolean getDeselectOnClick() {
         return deselectOnClick;
     }
 
-    public NgSelect setDeselectOnClick(Boolean deselectOnClick) {
+    public J setDeselectOnClick(Boolean deselectOnClick) {
         this.deselectOnClick = deselectOnClick;
-        return this;
+        return (J) this;
     }
 
     public String getGroupBy() {
         return groupBy;
     }
 
-    public NgSelect setGroupBy(String groupBy) {
+    public J setGroupBy(String groupBy) {
         this.groupBy = groupBy;
-        return this;
+        return (J) this;
     }
 
     public String getGroupValue() {
         return groupValue;
     }
 
-    public NgSelect setGroupValue(String groupValue) {
+    public J setGroupValue(String groupValue) {
         this.groupValue = groupValue;
-        return this;
+        return (J) this;
     }
 
     public Boolean getSelectableGroup() {
         return selectableGroup;
     }
 
-    public NgSelect setSelectableGroup(Boolean selectableGroup) {
+    public J setSelectableGroup(Boolean selectableGroup) {
         this.selectableGroup = selectableGroup;
-        return this;
+        return (J) this;
     }
 
     public Boolean getSelectableGroupAsModel() {
         return selectableGroupAsModel;
     }
 
-    public NgSelect setSelectableGroupAsModel(Boolean selectableGroupAsModel) {
+    public J setSelectableGroupAsModel(Boolean selectableGroupAsModel) {
         this.selectableGroupAsModel = selectableGroupAsModel;
-        return this;
+        return (J) this;
     }
 
     public Boolean getLoading() {
         return loading;
     }
 
-    public NgSelect setLoading(Boolean loading) {
+    public J setLoading(Boolean loading) {
         this.loading = loading;
-        return this;
+        return (J) this;
     }
 
     public String getLoadingText() {
         return loadingText;
     }
 
-    public NgSelect setLoadingText(String loadingText) {
+    public J setLoadingText(String loadingText) {
         this.loadingText = loadingText;
-        return this;
+        return (J) this;
     }
 
     public String getLabelForId() {
         return labelForId;
     }
 
-    public NgSelect setLabelForId(String labelForId) {
+    public J setLabelForId(String labelForId) {
         this.labelForId = labelForId;
-        return this;
+        return (J) this;
     }
 
     public String getAriaLabel() {
         return ariaLabel;
     }
 
-    public NgSelect setAriaLabel(String ariaLabel) {
+    public J setAriaLabel(String ariaLabel) {
         this.ariaLabel = ariaLabel;
-        return this;
+        return (J) this;
     }
 
     public Boolean getMarkFirst() {
         return markFirst;
     }
 
-    public NgSelect setMarkFirst(Boolean markFirst) {
+    public J setMarkFirst(Boolean markFirst) {
         this.markFirst = markFirst;
-        return this;
+        return (J) this;
     }
 
     public Boolean getHideSelected() {
         return hideSelected;
     }
 
-    public NgSelect setHideSelected(Boolean hideSelected) {
+    public J setHideSelected(Boolean hideSelected) {
         this.hideSelected = hideSelected;
-        return this;
+        return (J) this;
     }
 
     public Boolean getMultiple() {
         return multiple;
     }
 
-    public NgSelect setMultiple(Boolean multiple) {
+    public J setMultiple(Boolean multiple) {
         this.multiple = multiple;
-        return this;
+        return (J) this;
     }
 
     public String getNotFoundText() {
         return notFoundText;
     }
 
-    public NgSelect setNotFoundText(String notFoundText) {
+    public J setNotFoundText(String notFoundText) {
         this.notFoundText = notFoundText;
-        return this;
+        return (J) this;
     }
 
     public String getPlaceHolder() {
         return placeHolder;
     }
 
-    public NgSelect setPlaceHolder(String placeHolder) {
+    public J setPlaceHolder(String placeHolder) {
         this.placeHolder = placeHolder;
-        return this;
+        return (J) this;
     }
 
     public Boolean getSearchable() {
         return searchable;
     }
 
-    public NgSelect setSearchable(Boolean searchable) {
+    public J setSearchable(Boolean searchable) {
         this.searchable = searchable;
-        return this;
+        return (J) this;
     }
 
     public Boolean getReadonly() {
         return readonly;
     }
 
-    public NgSelect setReadonly(Boolean readonly) {
+    public J setReadonly(Boolean readonly) {
         this.readonly = readonly;
-        return this;
+        return (J) this;
     }
 
     public Boolean getSearchWhileComposing() {
         return searchWhileComposing;
     }
 
-    public NgSelect setSearchWhileComposing(Boolean searchWhileComposing) {
+    public J setSearchWhileComposing(Boolean searchWhileComposing) {
         this.searchWhileComposing = searchWhileComposing;
-        return this;
+        return (J) this;
     }
 
     public Boolean getClearSearchOnAdd() {
         return clearSearchOnAdd;
     }
 
-    public NgSelect setClearSearchOnAdd(Boolean clearSearchOnAdd) {
+    public J setClearSearchOnAdd(Boolean clearSearchOnAdd) {
         this.clearSearchOnAdd = clearSearchOnAdd;
-        return this;
+        return (J) this;
     }
 
     public Boolean getEditableSearchTerm() {
         return editableSearchTerm;
     }
 
-    public NgSelect setEditableSearchTerm(Boolean editableSearchTerm) {
+    public J setEditableSearchTerm(Boolean editableSearchTerm) {
         this.editableSearchTerm = editableSearchTerm;
-        return this;
+        return (J) this;
     }
 
     public Boolean getSelectOnTab() {
         return selectOnTab;
     }
 
-    public NgSelect setSelectOnTab(Boolean selectOnTab) {
+    public J setSelectOnTab(Boolean selectOnTab) {
         this.selectOnTab = selectOnTab;
-        return this;
+        return (J) this;
     }
 
     public Boolean getOpenOnEnter() {
         return openOnEnter;
     }
 
-    public NgSelect setOpenOnEnter(Boolean openOnEnter) {
+    public J setOpenOnEnter(Boolean openOnEnter) {
         this.openOnEnter = openOnEnter;
-        return this;
+        return (J) this;
     }
 
     public String getTypeAhead() {
         return typeAhead;
     }
 
-    public NgSelect setTypeAhead(String typeAhead) {
+    public J setTypeAhead(String typeAhead) {
         this.typeAhead = typeAhead;
-        return this;
+        return (J) this;
     }
 
     public String getTypeToSearchText() {
         return typeToSearchText;
     }
 
-    public NgSelect setTypeToSearchText(String typeToSearchText) {
+    public J setTypeToSearchText(String typeToSearchText) {
         this.typeToSearchText = typeToSearchText;
-        return this;
+        return (J) this;
     }
 
     public Boolean getVirtualScroll() {
         return virtualScroll;
     }
 
-    public NgSelect setVirtualScroll(Boolean virtualScroll) {
+    public J setVirtualScroll(Boolean virtualScroll) {
         this.virtualScroll = virtualScroll;
-        return this;
+        return (J) this;
     }
 
     public String getCompareWith() {
         return compareWith;
     }
 
-    public NgSelect setCompareWith(String compareWith) {
+    public J setCompareWith(String compareWith) {
         this.compareWith = compareWith;
-        return this;
+        return (J) this;
     }
 
     public Number getMaxSelectedItems() {
         return maxSelectedItems;
     }
 
-    public NgSelect setMaxSelectedItems(Number maxSelectedItems) {
+    public J setMaxSelectedItems(Number maxSelectedItems) {
         this.maxSelectedItems = nonNegative(maxSelectedItems, "maxSelectedItems");
-        return this;
+        return (J) this;
     }
 
     public Number getMinTermLength() {
         return minTermLength;
     }
 
-    public NgSelect setMinTermLength(Number minTermLength) {
+    public J setMinTermLength(Number minTermLength) {
         this.minTermLength = nonNegative(minTermLength, "minTermLength");
-        return this;
+        return (J) this;
     }
 
     public Number getTabIndex() {
         return tabIndex;
     }
 
-    public NgSelect setTabIndex(Number tabIndex) {
+    public J setTabIndex(Number tabIndex) {
         this.tabIndex = nonNegative(tabIndex, "tabIndex");
-        return this;
+        return (J) this;
     }
 }

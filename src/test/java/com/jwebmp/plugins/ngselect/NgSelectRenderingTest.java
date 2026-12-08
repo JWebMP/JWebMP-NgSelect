@@ -22,8 +22,19 @@ class NgSelectRenderingTest {
     static class Host extends DivSimple<Host> implements INgComponent<Host> {
     }
 
-    private static NgSelect warehouseSelect() {
-        return new NgSelect()
+    static class CustomSelect extends NgSelect<CustomSelect> {
+    }
+
+    @Test
+    void fluentSettersReturnTheGenericSelfTypeWithoutCasts() {
+        CustomSelect select = new CustomSelect();
+        CustomSelect chained = select.setItems("rows").setStaticItems(List.of("a")).setOpen(true)
+                .setBindLabel("name").setDisabled(false).bind("choice").setDropDownPosition(NgSelectDropDownPosition.Auto);
+        assertSame(select, chained);
+    }
+
+    private static NgSelect<?> warehouseSelect() {
+        return new NgSelect<>()
                 .setItems("warehouses")
                 .setBindLabel("name")
                 .setBindValue("id")
@@ -36,7 +47,7 @@ class NgSelectRenderingTest {
 
     @Test
     void rendersNgSelectElementWithBoundItemsLabelValueAndModel() {
-        NgSelect select = warehouseSelect();
+        NgSelect<?> select = warehouseSelect();
         String markup = select.toString(true);
 
         assertTrue(markup.startsWith("<ng-select"), markup);
@@ -113,17 +124,17 @@ class NgSelectRenderingTest {
 
     @Test
     void rendersEmptyLiteralItemsAndEscapesLiteralValues() {
-        String empty = new NgSelect().setStaticItems(List.of()).toString(true);
+        String empty = new NgSelect<>().setStaticItems(List.of()).toString(true);
         assertTrue(empty.contains("[items]=\"[]\""), empty);
 
-        String literal = new NgSelect().setStaticItems(List.of("Cape Town", "O'Neil", "back\\slash")).toString(true);
+        String literal = new NgSelect<>().setStaticItems(List.of("Cape Town", "O'Neil", "back\\slash")).toString(true);
         assertTrue(literal.contains("'Cape Town'") && literal.contains("'O\\'Neil'") && literal.contains("'back\\\\slash'"),
                 literal);
     }
 
     @Test
     void unconfiguredSelectOmitsEveryOptionalInput() {
-        String markup = new NgSelect().toString(true);
+        String markup = new NgSelect<>().toString(true);
         assertTrue(markup.contains("<ng-select"), markup);
         for (String attribute : List.of("[items]", "bindLabel", "bindValue", "ngModel", "[disabled]", "[clearable]",
                 "placeholder", "[multiple]", "dropdownposition", "tabIndex")) {
@@ -133,7 +144,7 @@ class NgSelectRenderingTest {
 
     @Test
     void rendersDisabledAndClearKeepsDisabledOptionsOnABoundSelect() {
-        String markup = new NgSelect().bind("choice").setDisabled(true).setClearKeepsDisabledOptions(true)
+        String markup = new NgSelect<>().bind("choice").setDisabled(true).setClearKeepsDisabledOptions(true)
                 .setTabIndex(2).toString(true);
         assertTrue(markup.contains("[disabled]=\"true\""), markup);
         assertTrue(markup.contains("[clearKeepsDisabledOptions]=\"true\""), markup);
@@ -142,23 +153,23 @@ class NgSelectRenderingTest {
 
     @Test
     void rejectsBlankItemsExpressionsBindingsAndBindNames() {
-        assertThrows(IllegalArgumentException.class, () -> new NgSelect().setItems("  "));
-        assertThrows(IllegalArgumentException.class, () -> new NgSelect().setItems(""));
-        assertThrows(IllegalArgumentException.class, () -> new NgSelect().setBindLabel(""));
-        assertThrows(IllegalArgumentException.class, () -> new NgSelect().setBindValue(" "));
-        assertThrows(IllegalArgumentException.class, () -> new NgSelect().bind(""));
-        assertThrows(IllegalArgumentException.class, () -> new NgSelect().bind(null));
-        assertThrows(IllegalArgumentException.class, () -> new NgSelect().setMaxSelectedItems(-1));
-        assertThrows(IllegalArgumentException.class, () -> new NgSelect().setMinTermLength(-3));
+        assertThrows(IllegalArgumentException.class, () -> new NgSelect<>().setItems("  "));
+        assertThrows(IllegalArgumentException.class, () -> new NgSelect<>().setItems(""));
+        assertThrows(IllegalArgumentException.class, () -> new NgSelect<>().setBindLabel(""));
+        assertThrows(IllegalArgumentException.class, () -> new NgSelect<>().setBindValue(" "));
+        assertThrows(IllegalArgumentException.class, () -> new NgSelect<>().bind(""));
+        assertThrows(IllegalArgumentException.class, () -> new NgSelect<>().bind(null));
+        assertThrows(IllegalArgumentException.class, () -> new NgSelect<>().setMaxSelectedItems(-1));
+        assertThrows(IllegalArgumentException.class, () -> new NgSelect<>().setMinTermLength(-3));
 
-        NgSelect unset = new NgSelect().setItems("a").setItems(null);
+        NgSelect<?> unset = new NgSelect<>().setItems("a").setItems(null);
         assertNull(unset.getItems());
         assertFalse(unset.toString(true).contains("[items]"));
     }
 
     @Test
     void refusesToRenderDisabledWithoutAModelBinding() {
-        NgSelect select = new NgSelect().setItems("warehouses").setDisabled(true);
+        NgSelect<?> select = new NgSelect<>().setItems("warehouses").setDisabled(true);
         IllegalStateException failure = assertThrows(IllegalStateException.class, () -> select.toString(true));
         assertTrue(failure.getMessage().contains("model binding"), failure.getMessage());
     }
